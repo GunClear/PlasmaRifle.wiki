@@ -49,9 +49,22 @@ As noted prior, the dispute period allows an address who is about to be removed 
 (and therefore will be blocked from performing transactions in the Gunero network) to dispute this removal.
 This time period allows GunClear to reverse a removal (following a review cycle) without impacting that
 individual's ability to perform transactions.
-By publically attesting to requesting a dispute, it is made clear that GunClear, as custodians of the Whitelist,
+By publicly attesting to requesting a dispute, it is made clear that GunClear, as custodians of the Whitelist,
 have a legal obligation to conduct a review of the decision made within the time period prescribed.
 A user will do this by purchasing Ether and submitting it as a collateral for help pay for legal fees
 to conduct the review.
+The collateral is returned and the removal reversed if GunClear is found to be in error.
 
 ## Zero-Knowledge Proof of Inclusion
+
+In order to conduct trust-less, "zero knowledge" transfers that are in compliance with the jurisdiction a trade is
+conducted in, it is necessary to have a succinct proof of inclusion of an individual in the our maintained list of
+vetted individuals without revealing who those participants are.
+To that end, we have developed a zkSNARK circuit showing the validity of a merkleproof of an individual in that list
+(as well as a proof that they are that individual) requiring only the root hash of the merkle tree to
+conduct the proof.
+Therefore, the value of the committed merkle proof is of critical importance to the consensus algorithm
+of the Gunero network, and one of the few public parameters required in every transaction.
+This proof is also leveraged in a PlasmaRifle exit, as the participant must prove the exiting transaction
+is conducted in compliance with the law to avoid the potential of token transfer-ability between non-
+vetted individuals.
