@@ -23,7 +23,7 @@ PlasmaRifle is composed of 3 smart contracts:
 2. The Licensee [Whitelist](Whitelist)
 3. The PlasmaRifle root-chain [Manager](Manager)
 
-PlasmaRifle also has a web3 daemon, written in Rust, to interact with these contracts on the Ethereum rootchain.
+PlasmaRifle also has a web3 [daemon](Using-The-Daemon), written in Rust, to interact with these contracts on the Ethereum rootchain.
 This allows anyone to query the Token, Whitelist, and Manager contracts for relevant information
 like the `tokenId`, the current `whitelist`, and which tokens have entered and exited the Gunero child chain.
 It also allows submitting transactions back to the network to perform minting, entries and exits, and block submissions.
