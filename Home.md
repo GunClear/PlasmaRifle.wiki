@@ -30,18 +30,3 @@ It also allows submitting transactions back to the network to perform minting, e
 
 Please note some of these transactions are limited to GunClear itself,
 or the Proof of Authority network participants we have validated and delegated to run our service.
-
-# Getting Started
-
-## Documentation
-This wiki serves as the public-facing documentation for this project.
-If something is unclear, please submit an [issue](https://github.com/GunClear/PlasmaRifle/issues/new) for it
-and we will work on updating the documentation to address your issues when learning about the platform.
-
-## Testing
-
-
-## Release
-
-
-## Reporting Security Issues
