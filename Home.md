@@ -21,7 +21,7 @@ there is no guarantee that GunClear will respect your digital ownership.
 PlasmaRifle is composed of 3 smart contracts:
 1. The GunClear [Token](Gun-Token)
 2. The Licensee [Whitelist](Whitelist)
-3. The PlasmaRifle [root-chain Manager](Manager)
+3. The PlasmaRifle root-chain [Manager](Manager)
 
 PlasmaRifle also has a web3 daemon, written in Rust, to interact with these contracts on the Ethereum rootchain.
 This allows anyone to query the Token, Whitelist, and Manager contracts for relevant information
