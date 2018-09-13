@@ -14,7 +14,7 @@ and the public accounting system Ethereum represents, ensuring management of phy
 assets without a complete delegation of trust.
 PlasmaRifle is how you "own" your firearm in the digital sense.
 Without the provably rare ownership certificates on the highly secure Ethereum network,
-there is no guarantee that GunClear will respect your digital ownership.
+there is no way for GunClear to guarantee your digital ownership.
 
 # Architecture
 
