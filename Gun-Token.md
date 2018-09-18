@@ -6,13 +6,13 @@ and a `nonce` representing the number of times the asset has been tokenized.
 
 The `nonce` is an important concept as it allows firearm owners who loose access to their private keys for their
 account to re-onboard their asset through the GunClear system after an internal claims process with GunClear.
-The unique combination of the nonce and the firearm's serial number also allows the GunOwner to pseudo-anonymize
+The unique combination of the nonce and the firearm's serial number also allows the Owner to pseudo-anonymize
 their firearm as a hash, making it more difficult to link the `tokenId` to a specific firearm,
 and therefore to a specific owner.
 This `nonce` is computed privately within the GunClear application so your serial number is never committed on-chain.
-However, this pseudo-anonymity is not perfect privacy.
-It means GunClear knows who originated the token's creation,
-but thanks to the privacy aspects of the Gunero child chain, we can't guarantee who owns it!
+However, pseudo-anonymity is not perfect privacy.
+GunClear may be able to know who originated the token's creation,
+but thanks to the privacy aspects of the Gunero child chain, we cannot know who owns it at any point in time!
 
 ## Minting a Token
 
@@ -20,7 +20,7 @@ The minting process is controlled by the GunClear authority, only GunClear may m
 The minting process has GunClear generating the `tokenId` as described prior and transferring it to the control
 of the mintee's account.
 We will provide convenience batch transaction processing capabilities so that the minting and locking of multiple
-tokens (to multiple accounts) can be accomplished with no fees to the user.
+tokens can be accomplished with no fees to the user.
 This is an opt-in service we provide, and if the user desires to maintain ownership of their tokens, we will abide.
 
 ## Transferring a Token
