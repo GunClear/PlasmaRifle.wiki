@@ -54,3 +54,24 @@ This is the only way to uniquely determine the *current owner* of a firearm of i
 and since it is transparent and on-chain can be a mitigating factor against the possibility of
 "mass surveillance" by law enforcement, since it is not possible to determine overall ownership
 without private information from each participant in every transaction, information that GunClear does not know.
+
+## Key Loss Attestation [MVP Only]
+
+Since our tokens represent physical assets, we can make one final type of exit, which may be challenge-able.
+Due to the properties of our application, the loss of physical keys (and no respective backup) will end the
+ability to trade using our zero-knowledge transfer child chain.
+That token is thus inaccessible in the child chain because the keys to unlock it are no longer available,
+so the user will make an attestation (under a new address) that they would have access to that token if they
+hadn't lost their keys.
+
+That user, which GunClear has some ability to correlate the identities of, makes a
+claim through that old address to exit the token into GunClear's control.
+If the claim is challenged, the GunClear authority will remove both identities from the [Whitelist](Whitelist),
+permanently blacklisting that user, and burn those tokens (re-issuing a new token to the last challenger).
+If the claim goes un-challenged, the token is burned and a new token is minted to that new identity.
+
+This exit has some potential for [griefing attacks](https://en.wikipedia.org/wiki/Griefer)
+to valid users that wish to keep their history private.
+GunClear will therefore be the only party capable of initiating this type of exit, and will gather appropriate
+materials from the on-boarding party necessary to prove beyond a shadow of a doubt that this exit
+will be conducted appropriately, and thus may take up to 30 days to conduct this process.
