@@ -13,7 +13,7 @@ It is the bridge connection between GunClear's Gunero zero-knowledge transfer ch
 and the public accounting system Ethereum represents, ensuring management of physical
 assets without a complete delegation of trust.
 PlasmaRifle is how you "own" your firearm in the digital sense.
-Without the provably rare ownership certificates on the highly secure Ethereum network,
+Without these provably rare ownership certificates on the highly secure Ethereum network,
 there is no way for GunClear to guarantee your digital ownership.
 
 # Architecture
