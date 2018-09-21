@@ -37,3 +37,18 @@ Locking into this contract creates a signal the Gunero network listens for,
 creating the first entry for that `tokenId` into the child chain's database.
 This transaction is validated by all participants in the Proof of Authority network,
 so the reliance of trust in the GunClear authority is minimized.
+
+## Burning a Token
+
+If the current owner of the token decides to make a public attestation that the firearm represented
+by it's corresponding token should be permanently removed from the supply of tokens available to trade,
+and thus from the GunClear ecosystem, then they will "burn" or destroy this token.
+A token can only be burned by it's owner, and is a permanent action.
+Since the token itself is a combination of the firearm's serial number and the `nonce`, or number of
+times that firearm has been minted in the token contract, the act of "burning" a token has several
+potential meanings:
+1. The token is inaccessible (keys to access it are lost)
+2. The firearm is lost or stolen
+3. The owner no longer wants to participate in the system (or is transferring outside the system)
+
+See [Plasma Manager](https://github.com/GunClear/PlasmaRifle/wiki/Manager) for more details about exit procedures.
