@@ -28,7 +28,7 @@ written in Rust, to interact with these contracts on the Ethereum rootchain usin
 [Web3](https://github.com/tomusdrw/rust-web3).
 This allows anyone to query the Token, Whitelist, and Manager contracts for relevant information
 like the `tokenId`, the current `whitelist`, and which tokens have entered and exited the Gunero child chain.
-It also allows submitting transactions back to the network to perform minting, entries and exits, and block submissions.
+It also allows submitting transactions to the network to perform minting, entries and exits, and block submissions.
 
 Please note some of these transactions are limited to GunClear itself,
 or the Proof of Authority network participants we have validated and delegated to run our service.
