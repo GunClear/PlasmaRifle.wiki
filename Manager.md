@@ -75,3 +75,4 @@ to valid users that wish to keep their history private.
 GunClear will therefore be the only party capable of initiating this type of exit, and will gather appropriate
 materials from the on-boarding party necessary to prove beyond a shadow of a doubt that this exit
 will be conducted appropriately, and thus may take up to 30 days to conduct this process.
+This is why regular backups are so important to GunClear users.
