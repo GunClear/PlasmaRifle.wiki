@@ -40,6 +40,28 @@ challenge process for the deposit by first burning the existing managed token.
 A challenger then has up to an entire challenge period (currently 28 days) to respond.
 For more information, see `challengeDeposit(...)` below.
 
+## Deposit Challenge
+
+| Property | Value |
+| --- | --- |
+| API | `challengeDeposit(tokenId, ownerData, ownerProof)` |
+| Who can call? | prior owner of `tokenId` in plasma-chain |
+| Who can challenge? | No one |
+
+Since our tokens represent physical assets, someone can deposit a new `tokenId`, which may be linked
+to an older `tokenId` already tracked in the Plasma-chain, as we described prior in `deposit(...)`.
+We allow this because the owner of the token in the Plasma-chain could have lost access to their keys,
+so we need a method for them to recover access to trading the asset in the zero-knowledge trading system.
+`deposit(...)` therefore represents an attestation that the owner had control over the old token before
+losing access to their keys, which may not be the true state of that token (the owner could have lied),
+but shouldn't be challenged if it was true.
+
+The owner of that token in Gunero will then have to "re-assert" their ownership of that asset through a
+challenge to that user's attestation, which in turn burns the new token because it was contested.
+Since GunClear has no advanced knowledge of ownership, it relies on the outcome of this public claim process
+to determine what to do with the relevant accounts involved, which may involve removing those accounts from trading
+(see [Whitelist](Whitelist)) and/or minting new tokens (see [Token](Gun-Token)).
+
 ## Exit (aka Unlocking)
 
 | Property | Value |
@@ -106,31 +128,7 @@ without private information from each participant in every transaction, informat
 This lets gun owners voluntarily participate in the investigation process by submitting on-chain proofs
 for firearms of interest, without having to directly interact with officers, speeding up critical investigations.
 
-Note that law enforcement can never compell any user of GunClear to reveal this information publicly.
-The zero-knowledge properties of should remove the possibility of mass surveillance,
-falling back to the existing system of record-keeping and court orders to identify "bad actors",
-with the added twist that gun owners can support faster investigations if they choose to.
-
-## Deposit Challenge [MVP Only]
-
-| Property | Value |
-| --- | --- |
-| API | `challengeDeposit(tokenId, ownerData, ownerProof)` |
-| Who can call? | prior owner of `tokenId` in plasma-chain |
-| Who can challenge? | No one |
-
-Since our tokens represent physical assets, someone can deposit a new `tokenId`, which may be linked
-to an older `tokenId` already tracked in the Plasma-chain, as we described prior in `deposit(...)`.
-We allow this because the owner of the token in the Plasma-chain could have lost access to their keys,
-so we need a method for them to recover access to trading the asset in the zero-knowledge trading system.
-`deposit(...)` therefore represents an attestation that the owner had control over the old token before
-losing access to their keys, which may not be the true state of that token (the owner could have lied),
-but shouldn't be challenged if it was true.
-
-The owner of that token in Gunero will then have to "re-assert" their ownership of that asset through a
-challenge to that user's attestation, which in turn burns the new token because it was contested.
-Since GunClear has no advanced knowledge of ownership, it relies on the outcome of this public claim process
-to determine what to do with the relevant accounts involved, which may involve removing those accounts from trading
-(see [Whitelist](Whitelist)) and/or minting new tokens (see [Token](Gun-Token)).
-
-See [Token Policy](gunclear.io/policies#key-loss) for more information on how GunClear handles this process.
+Note that neither GunClear nor law enforcement can compell a user to reveal this information publicly.
+The zero-knowledge properties of the system should remove the possibility of mass surveillance,
+so in practice it is the same as using the existing system of record-keeping and court orders to identify
+"bad actors", with the added benefit that gun owners can support faster investigations if they choose to.
