@@ -1,11 +1,13 @@
 # The PlasmaRifle Root-chain Manager
 
 The PlasmaRifle Root-chain Manager contract manages the bridge between Ethereum and the Gunero network.
-It creates a public signal that the child-chain follows to manage entries and exits from the child-chain
-trading ecosystem that the Proof of Authority consensus participants approve as a group.
-It also allows network participants the ability to control their assets in the child-chain by exiting from
-the chain's control and returning their tokens back into their own control if the network is experiencing
-consensus failure or censorship.
+It creates a public signal that the child-chain follows to manage entries and exits from the zero-knowledge
+trading system that the Proof of Authority participants manage through their consensus protocol.
+It also allows network participants the ability to retain control over their assets in the child-chain
+by exiting from the chain's control and returning their tokens back into their own control if the network
+is ultimately experiencing consensus failure or censorship.
+
+The functionality described below enables tokenized firearm owners to perform these actions.
 
 ## Entry (aka Locking)
 
@@ -16,13 +18,23 @@ consensus failure or censorship.
 | Can be challenged? | Yes, see `challengeDeposit(...)` below |
 
 The Deposit function allows the token's owner to transfer control of the token into the child
-chain network, where transfer-ability according to the rules of the Gunero network is allowed.
+chain network, which unlocks zero-knowledge transfers according to the rules of the Gunero network.
 This assumes that the Manager contract can assume control of `tokenId` from the current owner
 at the time the function was called.
 
 We provide this functionality directly through `onERC721Received()` in the manager contract,
 which can be called via the `safeTransferFrom()` function in the [Token](Gun-Token) contract.
 Note that this function is not directly implemented due to this reason.
+
+Due to re-tokenization of the underlying asset in case of loss of access,
+there may be a removal of the old token from the Gunero network.
+Since GunClear has no advanced knowledge of ownership in the system,
+this opens a potential [griefing attack](https://en.wikipedia.org/wiki/Griefer)
+of current token owners in the Gunero network.
+
+If the deposit was a re-tokenization of an existing managed asset,
+this function starts off the challenge process for the deposit.
+For more information, see `challengeDeposit(...)` below.
 
 ## Exit (aka Unlocking)
 
