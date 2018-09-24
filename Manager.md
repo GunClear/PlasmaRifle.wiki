@@ -1,8 +1,8 @@
 # The PlasmaRifle Root-chain Manager
 
 The PlasmaRifle Root-chain Manager contract manages the bridge between Ethereum and the Gunero network.
-It creates a public signal that the child-chain follows to manage forced entries and exits from the child-chain
-that the Proof of Authority consensus participants approve as a group.
+It creates a public signal that the child-chain follows to manage entries and exits from the child-chain
+trading ecosystem that the Proof of Authority consensus participants approve as a group.
 It also allows network participants the ability to control their assets in the child-chain by exiting from
 the chain's control and returning their tokens back into their own control if the network is experiencing
 consensus failure or censorship.
