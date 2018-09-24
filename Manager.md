@@ -34,14 +34,14 @@ This allows a user to declare their token unspendable, and blacklist their firea
 This also creates a signal for law enforcement and other interested parties to follow the status of the firearm.
 Any exit will be cancel-able by the attestor within the checkpoint threshold, which is currently 30 days.
 
-## Hot Potato! Exit (aka proof of non-ownership) [MVP Only]
+## Hot Potato! Exit (aka release of ownership) [MVP Only]
 
 In PlasmaRifle, we introduce the concept of "Hot Potato" exits, which are defined as an exit with a proof
 of that party spending a specific `tokenId` and transferring it to someone else, which they publicly announce.
 This exit is backed by submitting their original transaction, which shows that the transaction was conducted
 correctly, and no false information was submitted.
-The "hot potato" exit can only start with the original party who tokenized that firearm by revealing the transaction
-immediately following the minting of that token.
+The "hot potato" exit (formally `release(tokenId)`) can only start with the original party who tokenized that
+firearm by revealing the transaction immediately following the minting of that token.
 The current "owner" of the token will then have until the checkpoint time period to submit another "hot potato"
 exit, thereby showing re-transmission of the tokenId to another party and resetting the timer.
 If the exit is shown to be "final" aka a merkle proof can be submitted against the current root hash that reflects
