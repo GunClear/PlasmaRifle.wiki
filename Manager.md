@@ -13,7 +13,7 @@ consensus failure or censorship.
 | --- | --- |
 | API | `deposit(tokenId)` |
 | Who can do it? | owner of `tokenId` in main-chain |
-| Can be challenged? | No |
+| Can be challenged? | Yes, see `challengeDeposit(...)` below |
 
 The Deposit function allows the token's owner to transfer control of the token into the child
 chain network, where transfer-ability according to the rules of the Gunero network is allowed.
@@ -21,7 +21,7 @@ This assumes that the Manager contract can assume control of `tokenId` from the 
 at the time the function was called.
 
 We provide this functionality directly through `onERC721Received()` in the manager contract,
-which can be called via the `safeTransferFrom()` function in the [Token](Token) contract.
+which can be called via the `safeTransferFrom()` function in the [Token](Gun-Token) contract.
 Note that this function is not directly implemented due to this reason.
 
 ## Exit (aka Unlocking)
@@ -79,30 +79,30 @@ and since it is transparent and on-chain can be a mitigating factor against the 
 "mass surveillance" by law enforcement, since it is not possible to determine overall ownership
 without private information from each participant in every transaction, information that GunClear does not know.
 
-## Key Loss Attestation [MVP Only]
+## Deposit Challenge [MVP Only]
 
 | Property | Value |
 | --- | --- |
-| API | `recover(oldTokenId, newTokenId)` |
-| Who can call? | owner of `newTokenId` in main-chain |
-| Who can challenge? | owner of `oldTokenId` in plasma-chain |
+| API | `challengeDeposit(oldTokenId, newTokenId, ownerData, ownerProof)` |
+| Who can call? | owner of `oldTokenId` in main-chain |
+| Who can challenge? | No one |
 
-Since our tokens represent physical assets, we can make one final type of exit, which may be challenge-able.
-Due to the properties of our application, the loss of physical keys (and no respective backup) will end the
-ability to trade using our zero-knowledge transfer child chain.
-That token is thus inaccessible in the child chain because the keys to unlock it are no longer available,
-so the user will make an attestation (under a new address) that they would have access to that token if they
-hadn't lost their keys.
-
-That user, which GunClear has some ability to correlate the identities of, makes a
-claim through that old address to exit the token into GunClear's control.
-If the claim is challenged, the GunClear authority will remove both identities from the [Whitelist](Whitelist),
-permanently blacklisting that user, and burn those tokens (re-issuing a new token to the last challenger).
-If the claim goes un-challenged, the token is burned and a new token is minted to that new identity.
-
-This exit has some potential for [griefing attacks](https://en.wikipedia.org/wiki/Griefer)
+Since our tokens represent physical assets, someone can deposit a new `tokenId`, which may be linked
+to an older `tokenId` already tracked in the Plasma-chain.
+We allow this because the owner of the token in the Plasma-chain could have lost access to their keys,
+so we need a method for them to recover access to trading the asset.
+`deposit(...)` therefore represents an attestation that the owner had control over the old token before
+losing access to their keys, which may not be the true state of that token (the owner could have lied).
+The actual owner of that token will then have to "re-assert" their ownership of that asset through a
+challenge to that user's attestation.
+This has some potential for [griefing attacks](https://en.wikipedia.org/wiki/Griefer)
 to valid users that wish to keep their history private.
-GunClear will therefore be the only party capable of initiating this type of exit, and will gather appropriate
-materials from the on-boarding party necessary to prove beyond a shadow of a doubt that this exit
-will be conducted appropriately, and thus may take up to 30 days to conduct this process.
-This is why regular backups are so important to GunClear users.
+
+GunClear, as the identity manager of the account's key-holders, has the ability to corroborate this
+information (that a user attests to a loss of a prior account) and uses it to mint tokens for firearms
+the user claims to own (but had lost access to).
+Since GunClear has no advanced knowledge of ownership, it relies on the outcome of this claim process
+to determine what to do with the relevant accounts involved in the minting new tokens and challenge.
+It can then take appropriate action by removing those accounts (see [Whitelist](Whitelist)) and/or tokens (see [Token](Gun-Token)).
+
+See [Token Policy](gunclear.io/policies#key-loss) for more information on how GunClear handles this information.
