@@ -14,14 +14,14 @@ The functionality described below enables owners of tokenized firearms to perfor
 | Property | Value |
 | --- | --- |
 | API | `deposit(tokenId)` |
-| Who can do it? | Whitelisted owner of `tokenId` in main-chain |
+| Who can do it? | Authlisted owner of `tokenId` in main-chain |
 | Can be challenged? | Yes, see `challengeDeposit(...)` below |
 
 The Deposit function allows the token's owner to transfer control of the token into the child
 chain network, which unlocks zero-knowledge transfers according to the rules of the Gunero network.
 This assumes that the Manager contract can assume control of `tokenId` from the current owner
 at the time the function was called.
-Note that only currently whitelisted accounts can access this functionality.
+Note that only currently authorized accounts can access this functionality.
 This only applies to the `deposit(...)` functionality, exits can be iniatited even if
 the user is not currently able to trade the underlying token.
 
@@ -60,7 +60,7 @@ The owner of that token in Gunero will then have to "re-assert" their ownership 
 challenge to that user's attestation, which in turn burns the new token because it was contested.
 Since GunClear has no advanced knowledge of ownership, it relies on the outcome of this public claim process
 to determine what to do with the relevant accounts involved, which may involve removing those accounts from trading
-(see [Whitelist](Whitelist)) and/or minting new tokens (see [Token](Gun-Token)).
+(see [Authlist](Authlist)) and/or minting new tokens (see [Token](Gun-Token)).
 
 ## Exit (aka Unlocking)
 
@@ -97,7 +97,7 @@ allowing trading of the firearm on the Gunero chain again.
 
 Another use case is to use the platforms of any competitors GunClear may have, or simply public, unsanctioned trading
 of that firearm token, which we don't disallow.
-A whitelisted owner can deposit their token back into the system at any time,
+An authorized owner can deposit their token back into the system at any time,
 acknowledging that the trading history outside of the GunClear system is publically available.
 
 ## "Hot Potato!" or Forwarded Exit (aka release of ownership) [MVP Only]
