@@ -2,10 +2,10 @@
 
 The PlasmaRifle Root-chain Manager contract manages the bridge between Ethereum and the Gunero network.
 It creates a public signal that the child-chain follows to manage entries and exits from the zero-knowledge
-trading system that the Proof of Authority participants manage through their consensus protocol.
+trading system that the validating nodes manage through their consensus protocol.
 It also allows network participants the ability to retain control over their assets in the child-chain
 by exiting from the chain's control and returning their tokens back into their own control if the network
-is ultimately experiencing consensus failure or censorship.
+is ultimately experiencing consensus failure or transaction censorship.
 
 The functionality described below enables owners of tokenized firearms to perform these actions.
 
@@ -13,24 +13,27 @@ The functionality described below enables owners of tokenized firearms to perfor
 
 | Property | Value |
 | --- | --- |
-| API | `deposit(tokenId)` |
-| Who can do it? | Authlisted owner of `tokenId` in main-chain |
-| Can be challenged? | Yes, see `challengeDeposit(...)` below |
+| API | `deposit(tokenId, txnIdHash)` (note: `onERC721Received(data)`) |
+| Who can do it? | owner of `tokenId` (must be Auth'd) |
+| When can they do it? | Anytime |
+| Can they be challenged? | Yes, see `challengeDeposit(...)` below |
 
 The Deposit function allows the token's owner to transfer control of the token into the child
 chain network, which unlocks zero-knowledge transfers according to the rules of the Gunero network.
 This assumes that the Manager contract can assume control of `tokenId` from the current owner
 at the time the function was called.
 Note that only currently authorized accounts can access this functionality.
-This only applies to the `deposit(...)` functionality, exits can be iniatited even if
+This only applies to the `deposit(...)` functionality, exits can be initiated even if
 the user is not currently able to trade the underlying token.
 
-We provide this functionality directly through `onERC721Received()` in the manager contract,
+We provide this functionality directly through `onERC721Received(data)` in the manager contract,
 which can be called via the `safeTransferFrom()` function in the [Token](Gun-Token) contract.
-Note that this function is not directly implemented due to this reason.
+Note that the `deposit()` function is `private` due to this reason.
 
-Due to re-tokenization of the underlying asset in case of loss of access,
-there may be a removal of the old token from the Gunero network.
+Due to re-tokenization of the underlying asset in case of loss of access to that token,
+this deposit process may be duplicating a token for a firearm already in circulation in Gunero.
+This duplicate is undesirable, and represents
+
 Since GunClear has no advanced knowledge of ownership in the system,
 this opens a potential [griefing attack](https://en.wikipedia.org/wiki/Griefer)
 of current token owners in the Gunero network.
@@ -44,9 +47,9 @@ For more information, see `challengeDeposit(...)` below.
 
 | Property | Value |
 | --- | --- |
-| API | `challengeDeposit(tokenId, ownerData, ownerProof)` |
+| API | `challengeDeposit(serial, j, ownerProof)` |
 | Who can call? | prior owner of `tokenId` in plasma-chain |
-| Who can challenge? | No one |
+| Who can they challenge? | No one |
 
 Since our tokens represent physical assets, someone can deposit a new `tokenId`, which may be linked
 to an older `tokenId` already tracked in the Plasma-chain, as we described prior in `deposit(...)`.
@@ -66,8 +69,9 @@ to determine what to do with the relevant accounts involved, which may involve r
 
 | Property | Value |
 | --- | --- |
-| API | `exit(tokenId, ownerData, ownerProof)` |
-| Who can call? | owner of `tokenId` in plasma-chain at current synced block |
+| API | `exit(tokenId, txnSyncId, plasmaProof)` |
+| Who can call? | last owner of `tokenId` in plasma-chain at current synced block |
+| When can they call? | One Plasma sync after a "burn" Plasma txn |
 | Who can challenge? | No one |
 
 The Exit function allows the token's current owner in the Gunero network to exit their token from
