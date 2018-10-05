@@ -98,8 +98,9 @@ the Gunero network, removing it's ability to be transferred according to the rul
 Due to the "Zero Knowledge" property of Gunero it is not possible to know who the owner is of the token directly,
 but thanks to the usage of the Simple Merkle Tree (SMT) data structure for the database that Plasma Cash uses
 (which Gunero is derived from), it is possible to prove the current state of token ownership directly via a Merkle proof.
-This assumes that the consensus management does not make invalid modifications to the tree, but assuming this
-finality is a strong feature of this Plasma formulation.
+This assumes that the consensus management does not make invalid modifications to the tree
+(*there is no current mitgation for this*).
+Assuming that, finality is a strong feature of the Plasma Cash formulation, which we rely on.
 
 The first step in conducting an exit is to have the user "burn" their token by sending it to a predefined address
 with a stored private key, with a corresponding key that is authorized to "trade" but cannot actually hold tokens.
