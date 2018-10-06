@@ -41,8 +41,8 @@ inclusion proof, and creates a timeline for the removal and dispute to work.
 
 Occasionally, there are compliance issues with authorized accounts that require us to remove them from the Authlist.
 This means we need a process to ensure that they cannot perform transactions, after a defined dispute period.
-The checkpointing interval (currently 30 days) ensures that this is possible, by having GunClear attest to a removal
-and having the roothash only update for that individual after the dispute period has elapsed.
+The check-pointing interval (currently 30 days) ensures that this is possible, by having GunClear attest to a removal
+and having the root-hash only update for that individual after the dispute period has elapsed.
 This means the individual may be able to conduct trades, depending on the rules set for that particular jurisdiction.
 
 ## Dispute [MVP Only]
@@ -63,10 +63,10 @@ The collateral is returned and the removal reversed if GunClear is found to be i
 In order to conduct trust-less, "zero knowledge" transfers that are in compliance with the jurisdiction a trade is
 conducted in, it is necessary to have a succinct proof of inclusion of an individual in the our maintained list of
 vetted individuals without revealing who those participants are.
-To that end, we have developed a zkSNARK circuit showing the validity of a merkleproof of an individual in that list
-(as well as a proof that they are that individual) requiring only the root hash of the merkle tree to
+To that end, we have developed a zkSNARK circuit showing the validity of a Merkle proof of an individual in that list
+(as well as a proof that they are that individual) requiring only the root hash of the Merkle tree to
 conduct the proof.
-Therefore, the value of the committed merkle proof is of critical importance to the consensus algorithm
+Therefore, the value of the committed Merkle proof is of critical importance to the consensus algorithm
 of the Gunero network, and one of the few public parameters required in every transaction.
 This root is also used to ensure the timeline of transactions, as it is tracked alongside the Plasmachain root
 in the [Manager](Manager) contract.

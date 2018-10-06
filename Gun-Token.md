@@ -4,7 +4,7 @@ The GunClear tokens are ERC 721-compatible, non-fungible tokens uniquely represe
 The `tokenId` is the `sha256` hash of the firearm's serial number,
 and a secret value `j` that is randomly generated and forwarded to each owner, which we call the "validation key".
 
-The validation key is an important concept as it allows firearm owners to psuedo-anonymize their firearm from
+The validation key is an important concept as it allows firearm owners to pseudo-anonymize their firearm from
 the public view, as well as provides a mechanism for a firearm to be re-tokenized in case of loss of access.
 The validation key is computed privately within the GunClear application so your serial number is never committed on-chain.
 It is passed from owner to owner as a succinct proof that the physical asset matches the ownership token.
@@ -38,9 +38,9 @@ This is an opt-in service we provide, and if the user desires to maintain owners
 
 ## Transferring a Token
 
-While it is possible for an owner to transfer a token they own (which isn't locked into the plasmachain),
+While it is possible for an owner to transfer a token they own (which isn't locked into the Plasmachain),
 this is not the primary use case for which we designed our token for.
-It is however a perfectly valid use of the GunToken contract stemming from the properties of self-soverignity
+It is however a perfectly valid use of the GunToken contract stemming from the properties of self-sovereignty
 of the ownership certificate for the firearm, so we will note that it is possible trade your unlocked tokens freely.
 Again, this is accomplished totally transparently on the Ethereum network, so the risk of correlation is much stronger.
 
@@ -68,5 +68,5 @@ See [Plasma Manager](https://github.com/GunClear/PlasmaRifle/wiki/Manager) for m
 
 Additionally, since we are attempting to protect against abuse of the platform, there are limited
 conditions under which the Manager will actually burn tokens, showing that an inconsistency is undecidable
-by the rules of the network, and requiring further review by the GunClear Authority in order to correctly retokenize
+by the rules of the network, and requiring further review by the GunClear Authority in order to correctly re-tokenize
 the asset.

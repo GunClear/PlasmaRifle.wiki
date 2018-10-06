@@ -6,7 +6,7 @@ Welcome to the PlasmaRifle wiki!
 
 PlasmaRifle is part of the GunClear platform.
 It manages the tokenization of physical firearms and
-GunClear's public authlist of licensed accounts,
+GunClear's public Authlist of licensed accounts,
 and allows the tokenized ownership certificates on the GunClear network
 to be traded without fear of censorship.
 It is the bridge connection between GunClear's Gunero zero-knowledge transfer child chain
@@ -24,7 +24,7 @@ PlasmaRifle is composed of 3 smart contracts:
 3. The PlasmaRifle root-chain [Manager](Manager)
 
 PlasmaRifle also has a [daemon](https://github.com/GunClear/PlasmaRifle/blob/master/README.md),
-written in Rust, to interact with these contracts on the Ethereum rootchain using
+written in Rust, to interact with these contracts on the Ethereum root-chain using
 [Web3](https://github.com/tomusdrw/rust-web3).
 This allows anyone to query the Token, Authlist, and Manager contracts for relevant information
 like the `tokenId`, the current `authlist`, and which tokens have entered and exited the Gunero child chain.

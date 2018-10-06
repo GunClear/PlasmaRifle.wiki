@@ -33,7 +33,7 @@ Note that the `deposit()` function is `private` due to this reason.
 
 Due to re-tokenization of the underlying asset in case of loss of access to that token,
 this deposit process may be duplicating a token for a firearm already in circulation in Gunero.
-This duplicate is undesirable, and represents a disconnent in the provenance chain of that firearm.
+This duplicate is undesirable, and represents a disconnect in the provenance chain of that firearm.
 Since GunClear has no advanced knowledge of ownership in the system, proclaiming a token to be a duplicate
 opens a potential [griefing attack](https://en.wikipedia.org/wiki/Griefer) of current token owners in the
 Gunero network; therefore, no assumptions are made about ownership.
@@ -99,15 +99,15 @@ Due to the "Zero Knowledge" property of Gunero it is not possible to know who th
 but thanks to the usage of the Simple Merkle Tree (SMT) data structure for the database that Plasma Cash uses
 (which Gunero is derived from), it is possible to prove the current state of token ownership directly via a Merkle proof.
 This assumes that the consensus management does not make invalid modifications to the tree
-(*there is no current mitgation for this*).
+(*there is no current mitigation for this*).
 Assuming that, finality is a strong feature of the Plasma Cash formulation, which we rely on.
 
 The first step in conducting an exit is to have the user "burn" their token by sending it to a predefined address
 with a stored private key, with a corresponding key that is authorized to "trade" but cannot actually hold tokens.
 This private key is special because our SNARK is designed to reject spending from a key with that particular value,
-therefore a proof of spendability is never possible after sending using this key.
+therefore a proof of spend-ability is never possible after sending using this key.
 The exit procedure must occur at least one sync cycle after this burn transaction is conducted.
-The user will provide the `tokenId` they wish to exit, the `txnBlkNum` of when that that transaction occured,
+The user will provide the `tokenId` they wish to exit, the `txnBlkNum` of when that that transaction occurred,
 and a `plasmaProof` showing the merkle branch to that transaction is consistent with the data provided for `tokenId`.
 It should go without saying, but do **not** use this key for anything else!
 
@@ -115,27 +115,27 @@ Because the private key is known, `TXNID=keccak(s_b, P_a, A, T)` is directly com
 `s_b` is that private key, `P_a` must be the public key recovered from the transaction signature for the exit,
 `A` is the authorization tree root stored from when the transaction was performed (at `txnBlkNum`),
 and `T` is the `tokenId` the user wishes to exit.
-`TXNID` is then used to validate the merkle root from the last synchronized Plasma root using `plasmaProof`.
+`TXNID` is then used to validate the Merkle root from the last synchronized Plasma root using `plasmaProof`.
 If all succeeds, ownership of the token will be transferred to the transaction submitter.
 A successful exit procedure will then have the Gunero validators remove it from tracking in the Gunero SMT.
 
 If the `tokenId` being exited is currently claimed to be a duplicate, the process will actually burn both
 the exited token and it's duplicate, immediately removing both from the circulating supply. GunClear will use
-this oppurtunity to review the documentation provided by both participants, minting a new token for the owner
+this opportunity to review the documentation provided by both participants, minting a new token for the owner
 that is confirmed through GunClear's review process, and potentially removing the authorization status of the
 user who is proven to have been acting malevolently.
 The fact that ownership history is partially revealed through this process (only to GunClear, who knows each
 participant and firearm separately) we believe mitigates malevolent usage of our review process as much as possible.
 
 We believe this process is maximally fair to both participants, and gives GunClear the widest set of options
-when resolving complex documentation claims, without revoking an individual's right to digital soverignity and
+when resolving complex documentation claims, without revoking an individual's right to digital sovereignty and
 conserving ownership privacy as much as is possible.
 
 ---
 
 A primary use case of the exit procedure in PlasmaRifle is actually an attestation of loss or theft of the physical
 firearm. This allows a user to burn their token, which GunClear may use to blacklist that firearm from future tokenization
-unless that user re-discovers the firearm. Any exit can be "cancelled" by the attestor by re-tokenizing the firearm,
+unless that user re-discovers the firearm. Any exit can be "canceled" by the attestor by re-tokenizing the firearm,
 allowing trading of the firearm on the Gunero chain again after an additional data review process to re-mint the token.
 
 Another use case is to allow moving the token to the platforms of any competitors GunClear may have,
