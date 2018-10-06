@@ -106,9 +106,10 @@ The first step in conducting an exit is to have the user "burn" their token by s
 with a stored private key, with a corresponding key that is authorized to "trade" but cannot actually hold tokens.
 This private key is special because our SNARK is designed to reject spending from a key with that particular value,
 therefore a proof of spendability is never possible after sending using this key.
-The exit procedure occurs at least one sync cycle after this burn transaction is conducted.
+The exit procedure must occur at least one sync cycle after this burn transaction is conducted.
 The user will provide the `tokenId` they wish to exit, the `txnBlkNum` of when that that transaction occured,
 and a `plasmaProof` showing the merkle branch to that transaction is consistent with the data provided for `tokenId`.
+It should go without saying, but do **not** use this key for anything else!
 
 Because the private key is known, `TXNID=keccak(s_b, P_a, A, T)` is directly computable:
 `s_b` is that private key, `P_a` must be the public key recovered from the transaction signature for the exit,
