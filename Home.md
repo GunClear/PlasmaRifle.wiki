@@ -18,10 +18,11 @@ there is no way for GunClear to guarantee your digital ownership.
 
 # Architecture
 
-PlasmaRifle is composed of 3 smart contracts:
+PlasmaRifle is composed of 4 smart contracts:
 1. The GunClear [Token](Gun-Token)
 2. The Licensee [Authlist](Authlist)
 3. The PlasmaRifle root-chain [Manager](Manager)
+4. The Gunero [Operator Pool](Operator-Pool)
 
 PlasmaRifle also has a [daemon](https://github.com/GunClear/PlasmaRifle/blob/master/README.md),
 written in Rust, to interact with these contracts on the Ethereum root-chain using
