@@ -1,4 +1,4 @@
-# The Operator Pool
+# The Operator Registry
 
 In order to manage the Gunero network, we need to authorize nodes called Validators with the ability to
 mine new blocks and publish block information for the Plasma synchronization.
