@@ -31,5 +31,5 @@ This allows anyone to query the Token, Authlist, and Manager contracts for relev
 like the `tokenId`, the current `authlist`, and which tokens have entered and exited the Gunero child chain.
 It also allows submitting transactions to the network to perform minting, entries and exits, and block submissions.
 
-Please note some of these transactions are limited to GunClear itself,
-or the Proof of Authority network participants we have validated and delegated to run our service.
+Please note some of these transactions are limited to the GunClear Authority,
+or the Operators assigned to secure our network.
